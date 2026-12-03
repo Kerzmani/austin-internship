@@ -8,11 +8,12 @@ import Skeleton from "../UI/Skeleton";
 import KeenSlider from "keen-slider";
 import { useKeenSlider } from "keen-slider/react";
 import "keen-slider/keen-slider.min.css";
+import Countdown from "../UI/Countdown";
 
 const NewItems = () => {
   const [nfts, setNfts] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [countdowns, setCountdowns] = useState({});
+ 
 
   const [sliderRef, sliderInstance] = useKeenSlider({
     slides: {
@@ -37,24 +38,6 @@ const NewItems = () => {
   });
 
 
-  // Updates auction timers every second for each dynamic item using expiryDate and Date.now()
-  function formatTimeLeft(expiryDate){
-    const now = Date.now();
-    const distance = expiryDate - now;
-
-    if (distance <= 0) return "EXPIRED";
-
-    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-    const hours = Math.floor(
-      (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
-    );
-    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-    return `${days}d ${hours}h ${minutes}m ${seconds}s`;
-  }
-
-  
 
   async function fetchNFTS() {
     try {
@@ -76,39 +59,6 @@ const NewItems = () => {
   useEffect(() => {
     fetchNFTS();
   }, []);
-
-  useEffect(() => {
-    if (!nfts.length) return;
-    // guard clause: stops setting interval if nfts is empty
-    const updateCountdowns = () => {
-      // recalculates all NFT countdown strings
-      const next = {};
-      // new object that holds recalculated countdown strings from updateCountdowns()
-      nfts.forEach((nft) => {
-        next[nft.id] = formatTimeLeft(nft.expiryDate);
-      })
-      // Loops through each NFT fetched from API
-      // uses NFT id as key and the coutndown string as the value
-      setCountdowns(next);
-      // updates countdowns with data stored in (next)
-    };
-    updateCountdowns();
-    const timer = setInterval(updateCountdowns, 1000);
-    // runs updateCountdowns every 1000ms (1s)
-
-    return () => clearInterval(timer);
-    // cleanup function - clears interval when effec is re-run or component unmounts
-    // helps prevent memory leaks and duplicate intervals 
-  }, [nfts]);
-  // [nfts] is dependency array, effect runs whenever nfts changes
-  // API sets nfts => useEffect starts interval for items 
-
-  
-// How they work
-// formatTimeLeft hands a singular NFT
-// updateCountdowns applies it to all NFTS and stores results in countdowns
-// setInterval refreshes every 1000ms (1s)
-// Cleanup allows only one active timer per current nfts set 
 
 
   //SKELETON LOADING STATE
@@ -232,7 +182,12 @@ const NewItems = () => {
                           <i className="fa fa-check"></i>
                         </Link>
                       </div>
-                      <div className="de_countdown">{countdowns[nft.id] || "Loading..."}</div>
+                      {/* <div className="de_countdown">{countdowns[nft.id] || "Loading..."}</div> */}
+                      {Number.isFinite(nft.expiryDate) && nft.expiryDate > 0 ? (
+                        <div className="de_countdown">
+                          <Countdown expiryDate={nft.expiryDate} />
+                        </div>
+                      ) : null}
 
                       <div className="nft__item_wrap">
                         <div className="nft__item_extra">
