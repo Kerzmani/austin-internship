@@ -35,7 +35,7 @@ const ExploreItems = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    //Does this work?
+   
   }, []);
   if (loading) {
     return (
@@ -85,7 +85,7 @@ const ExploreItems = () => {
           <option value="likes_high_to_low">Most liked</option>
         </select>
       </div>
-      {nfts.slice(0, visibleCount).map((nft, index) => (
+      {nfts.slice(0, visibleCount).map((nft, ) => (
         <div
           key={nft.id}
           className="d-item col-lg-3 col-md-6 col-sm-6 col-xs-12"
@@ -126,7 +126,7 @@ const ExploreItems = () => {
                   </div>
                 </div>
               </div>
-              <Link to="/item-details">
+              <Link to={`/item-details/${nft.nftId}`}>
                 <img
                   src={nft.nftImage}
                   className="lazy nft__item_preview"
@@ -135,7 +135,7 @@ const ExploreItems = () => {
               </Link>
             </div>
             <div className="nft__item_info">
-              <Link to="/item-details">
+              <Link to={`/item-details/${nft.nftId}`}>
                 <h4>{nft.title}</h4>
               </Link>
               <div className="nft__item_price">{nft.price} ETH</div>
@@ -149,7 +149,7 @@ const ExploreItems = () => {
       ))}
       {visibleCount < nfts.length && (
         <div className="col-md-12 text-center">
-          <Link 
+          <button 
             to=""
             id="loadmore"
             className="btn-main lead"
@@ -159,7 +159,7 @@ const ExploreItems = () => {
             }}
             >
               Load More
-            </Link>
+            </button>
         </div>
       )}
     </>
