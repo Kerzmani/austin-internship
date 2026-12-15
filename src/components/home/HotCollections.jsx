@@ -147,7 +147,7 @@ const HotCollections = () => {
                         </Link>
                       </div>
                       <div className="nft_coll_pp">
-                        <Link to="/author">
+                        <Link to={`/author/${nft.authorId}`}>
                           <img
                             className="lazy pp-coll"
                             src={nft.authorImage}
