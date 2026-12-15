@@ -1,9 +1,7 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { Link } from "react-router-dom";
-import AuthorImage from "../../images/author_thumbnail.jpg";
-import nftImage from "../../images/nftImage.jpg";
-import KeenSlider from 'keen-slider'; 
+import nftImage from "../../images/nftImage.jpg"; 
 import { useKeenSlider } from 'keen-slider/react';
 import 'keen-slider/keen-slider.min.css';
 import Skeleton from '../UI/Skeleton';
@@ -42,7 +40,7 @@ const HotCollections = () => {
         "https://us-central1-nft-cloud-functions.cloudfunctions.net/hotCollections",
       );
 
-      console.log("API RESPONSE", data);
+    
 
       setNfts(Array.isArray(data) ? data : []);
     } catch (error) {
@@ -131,14 +129,14 @@ const HotCollections = () => {
               </button>
               <div ref={sliderRef} className="keen-slider" style={{ flex: 1, minWidth: 0 }}>
                 
-                {nfts.map((nft, index) => (
+                {nfts.map((nft) => (
                   <div
                     className="keen-slider__slide"
-                    key={index}
+                    key={nft.nftId}
                   >
                     <div className="nft_coll">
                       <div className="nft_wrap">
-                        <Link to="/item-details">
+                        <Link to={`/item-details/${nft.nftId}`}>
                           <img
                             src={nft.nftImage || nft.image || nftImage}
                             className="lazy img-fluid"

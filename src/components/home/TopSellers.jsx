@@ -87,8 +87,8 @@ const TopSellers = () => {
           {nfts.length > 0 && (
             <div className="col-md-12">
               <ol className="author_list">
-                {nfts.map((nft, index) => (
-                  <li key={index}>
+                {nfts.map((nft) => (
+                  <li key={nft.authorId}>
                     <div className="author_list_pp">
                       <Link to={`/author/${nft.authorId}`}>
                         <img

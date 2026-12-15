@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import AuthorImage from "../../images/author_thumbnail.jpg";
 import nftImage from "../../images/nftImage.jpg";
 
-const AuthorItems = ({ items = [], author }) => {
+const AuthorItems = ({ items = [], author = {} }) => {
   if (!items.length) {
     return <div className="text-center">No items for this author.</div>;
   }
@@ -39,7 +39,7 @@ const AuthorItems = ({ items = [], author }) => {
                       </div>
                     </div>
                   </div>
-                  <Link to="/item-details">
+                  <Link to={`/item-details/${nft.nftId}`}>
                     <img
                       src={nft.nftImage || nftImage}
                       className="lazy nft__item_preview"
@@ -48,7 +48,7 @@ const AuthorItems = ({ items = [], author }) => {
                   </Link>
                 </div>
                 <div className="nft__item_info">
-                  <Link to="/item-details">
+                  <Link to={`/item-details/${nft.nftId}`}>
                     <h4>{nft.title || "Untitled NFT"}</h4>
                   </Link>
                   <div className="nft__item_price">

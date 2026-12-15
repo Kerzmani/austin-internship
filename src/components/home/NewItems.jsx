@@ -1,11 +1,7 @@
-import React from "react";
 import { Link } from "react-router-dom";
-import AuthorImage from "../../images/author_thumbnail.jpg";
-import nftImage from "../../images/nftImage.jpg";
 import axios from "axios";
 import { useEffect, useState } from "react";
 import Skeleton from "../UI/Skeleton";
-import KeenSlider from "keen-slider";
 import { useKeenSlider } from "keen-slider/react";
 import "keen-slider/keen-slider.min.css";
 import Countdown from "../UI/Countdown";
@@ -44,8 +40,6 @@ const NewItems = () => {
       const { data } = await axios.get(
         "https://us-central1-nft-cloud-functions.cloudfunctions.net/newItems",
       );
-
-      console.log("NEW ITEMS API RESPONSE", data);
 
       setNfts(Array.isArray(data) ? data : []);
     } catch (error) {
@@ -146,7 +140,6 @@ const NewItems = () => {
             </div>
           </div>
 
-          {nfts.length > 0 && (
             <div
               className="keen-slider"
               style={{ display: "flex", alignItems: "center", gap: "10px" }}
@@ -165,10 +158,10 @@ const NewItems = () => {
                 className="keen-slider"
                 style={{ flex: 1, minWidth: 0 }}
               >
-                {nfts.map((nft, index) => (
+                {nfts.map((nft) => (
                   <div
                     className="col-lg-3 col-md-6 col-sm-6 col-xs-12 keen-slider__slide"
-                    key={index}
+                    key={nft.nftId}
                   >
                     <div className="nft__item">
                       <div className="author_list_pp">
@@ -176,7 +169,7 @@ const NewItems = () => {
                           to={`/author/${nft.authorId}`}
                           data-bs-toggle="tooltip"
                           data-bs-placement="top"
-                          title="Creator: Monica Lucas"
+                          title={`Creator: ${nft.authorName || "Unknown Author"}`}
                         >
                           <img className="lazy" src={nft.authorImage} alt="" />
                           <i className="fa fa-check"></i>
@@ -208,7 +201,7 @@ const NewItems = () => {
                           </div>
                         </div>
 
-                        <Link to="/item-details">
+                        <Link to={`/item-details/${nft.nftId}`}>
                           <img
                             src={nft.nftImage}
                             className="lazy nft__item_preview"
@@ -217,7 +210,7 @@ const NewItems = () => {
                         </Link>
                       </div>
                       <div className="nft__item_info">
-                        <Link to="/item-details">
+                        <Link to={`/item-details/${nft.nftId}`}>
                           <h4>{nft.title}</h4>
                         </Link>
                         <div className="nft__item_price">{nft.price} ETH</div>
@@ -240,7 +233,7 @@ const NewItems = () => {
                 <i className="fa fa-chevron-right"></i>
               </button>
             </div>
-          )}
+          
         </div>
       </div>
     </section>
