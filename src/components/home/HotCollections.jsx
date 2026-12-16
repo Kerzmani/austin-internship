@@ -5,6 +5,8 @@ import nftImage from "../../images/nftImage.jpg";
 import { useKeenSlider } from 'keen-slider/react';
 import 'keen-slider/keen-slider.min.css';
 import Skeleton from '../UI/Skeleton';
+import AOS from 'aos';
+
 
 
 const HotCollections = () => {
@@ -57,10 +59,11 @@ const HotCollections = () => {
     fetchNFTS();
   }, []);
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-   
-  }, []);
+useEffect(() => {
+  if (!loading && nfts.length > 0) {
+    AOS.refreshHard();
+  }
+}, [loading, nfts]);
 
   if (loading) {
     return (
@@ -110,7 +113,7 @@ const HotCollections = () => {
   }
 
   return nfts.length > 0 ? (
-    <section id="section-collections" className="no-bottom">
+    <section id="section-collections" className="no-bottom" data-aos="fade-right">
       <div className="container">
         <div className="row">
           <div className="col-lg-12">
@@ -120,20 +123,23 @@ const HotCollections = () => {
             </div>
           </div>
           {nfts.length > 0 && (
-            <div className="col-12" style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+            <div
+              className="col-12"
+              style={{ display: "flex", alignItems: "center", gap: "10px" }}
+            >
               <button
                 onClick={() => sliderInstance.current?.prev()}
                 className="slider-button prev-button"
               >
                 <i className="fa fa-chevron-left"></i>
               </button>
-              <div ref={sliderRef} className="keen-slider" style={{ flex: 1, minWidth: 0 }}>
-                
+              <div
+                ref={sliderRef}
+                className="keen-slider"
+                style={{ flex: 1, minWidth: 0 }}
+              >
                 {nfts.map((nft) => (
-                  <div
-                    className="keen-slider__slide"
-                    key={nft.nftId}
-                  >
+                  <div className="keen-slider__slide" key={nft.nftId}>
                     <div className="nft_coll">
                       <div className="nft_wrap">
                         <Link to={`/item-details/${nft.nftId}`}>

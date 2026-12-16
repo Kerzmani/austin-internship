@@ -13261,7 +13261,8 @@ a.read_more i {
 
 .nft_coll_pp img {
   width: 60px;
-  height: auto;
+  height: 60px;
+  object-fit: cover;
   border-radius: 100%;
   -moz-border-radius: 100%;
   -webkit-border-radius: 100%;
@@ -13270,16 +13271,22 @@ a.read_more i {
 }
 
 .nft_coll_pp i {
-  font-size: 10px;
+  width: 16px;
+  height: 16px;
+  font-size: 8px;
+  line-height: 1;
   color: #ffffff;
   background: #333;
   border-radius: 100%;
   -moz-border-radius: 100%;
   -webkit-border-radius: 100%;
-  padding: 3px;
+  padding: 0;
   position: absolute;
-  bottom: 4px;
-  right: 5px;
+  bottom: 3px;
+  right: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .author_list {
@@ -13308,6 +13315,8 @@ a.read_more i {
 
 .author_list_pp img {
   width: 100%;
+  height: 50px;
+  object-fit: cover;
   border-radius: 100% !important;
   -moz-border-radius: 100% !important;
   -webkit-border-radius: 100% !important;
@@ -13694,6 +13703,19 @@ a.read_more i {
 
 .nft__item .author_list_pp {
   margin: 0;
+}
+
+.nft__item .author_list_pp i {
+  right: 0;
+  bottom: 0;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8px;
+  line-height: 1;
 }
 
 .nft__item h4 {
@@ -14229,6 +14251,33 @@ a.read_more i {
   -webkit-border-radius: 100%;
   width: 150px;
   height: auto;
+}
+
+.profile_avatar_picture {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  flex: 0 0 150px;
+}
+
+.profile_avatar_picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile_avatar_picture i {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 34px;
+  height: 34px;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .d_coll .profile_avatar img {
@@ -16306,6 +16355,10 @@ img {
 
   .profile_avatar i {
     margin-top: -40px;
+  }
+
+  .profile_avatar_picture i {
+    margin: 0;
   }
 
   .profile_name {
