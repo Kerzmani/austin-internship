@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import axios from "axios";
 import { useEffect, useState } from "react";
+import AOS from "aos";
 import Skeleton from "../UI/Skeleton";
 import { useKeenSlider } from "keen-slider/react";
 import "keen-slider/keen-slider.min.css";
@@ -53,6 +54,12 @@ const NewItems = () => {
   useEffect(() => {
     fetchNFTS();
   }, []);
+
+  useEffect(() => {
+    if (!loading && nfts.length > 0) {
+      AOS.refreshHard();
+    }
+  }, [loading, nfts]);
 
 
   //SKELETON LOADING STATE
@@ -130,7 +137,7 @@ const NewItems = () => {
   }
 
   return nfts.length > 0 ? (
-    <section id="section-items" className="no-bottom">
+    <section id="section-items" className="no-bottom" data-aos="fade-left">
       <div className="container">
         <div className="row">
           <div className="col-lg-12">

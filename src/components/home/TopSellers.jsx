@@ -1,8 +1,8 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import AuthorImage from "../../images/author_thumbnail.jpg";
 import axios from "axios";
 import { useEffect, useState } from "react";
+import AOS from "aos";
 import Skeleton from "../UI/Skeleton";
 
 const TopSellers = () => {
@@ -29,6 +29,12 @@ const TopSellers = () => {
   useEffect(() => {
     fetchNFTS();
   }, []);
+
+  useEffect(() => {
+      if (!loading && nfts.length > 0) {
+        AOS.refreshHard();
+      }
+    }, [loading, nfts]);
 
   if (loading) {
     return (
@@ -74,7 +80,7 @@ const TopSellers = () => {
     );
   }
   return nfts.length > 0 ? (
-    <section id="section-popular" className="pb-5">
+    <section id="section-popular" className="pb-5" data-aos="fade-up">
       <div className="container">
         <div className="row">
           <div className="col-lg-12">

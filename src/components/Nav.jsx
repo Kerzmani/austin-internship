@@ -22,11 +22,20 @@ const Nav = () => {
                 <div className="de-flex-col">
                   <div id="logo">
                     <Link to="/">
-                      <img alt="" className="logo-2" src={Logo} />
+                      <img
+                        alt=""
+                        className="logo-2"
+                        src={Logo}
+                        data-aos="fade-down"
+                      />
                     </Link>
                   </div>
                 </div>
-                <div className="de-flex-col">
+                <div
+                  className="de-flex-col"
+                  data-aos="fade-right"
+                  data-aos-duration="1200"
+                >
                   <input
                     id="quick_search"
                     className="xs-hide"
@@ -37,7 +46,7 @@ const Nav = () => {
                 </div>
               </div>
               <div className="de-flex-col header-col-mid">
-                <ul id="mainmenu">
+                <ul id="mainmenu" data-aos="fade-left" data-aos-duration="1400">
                   <li className="menu-item-has-children has-child">
                     <Link to="/">
                       Home<span></span>
